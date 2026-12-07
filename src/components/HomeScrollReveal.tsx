@@ -81,8 +81,7 @@ const THEME: Theme = {
   progress: "bg-gradient-to-r from-cyan-400/70 via-amber-200/80 to-cyan-400/70",
 };
 
-
-const TITLE = "RECSTACY";
+const TITLE = "RECSTASY";
 const LOGO_SRC = "/gymkhana_black.svg";
 const NAV_ITEMS = [
   { label: "HOME", href: "#home" },
@@ -151,7 +150,7 @@ function TimerPlaque({ value, label, t }: { value: string; label: string; t: The
       >
         {/* glass face */}
         <div
-          className="relative flex min-w-[3.3rem] items-center justify-center overflow-hidden rounded-[10px] px-2 py-2 sm:min-w-[4.8rem] sm:px-3 sm:py-3 md:min-w-[5.6rem]"
+          className="relative flex min-w-[3.1rem] items-center justify-center overflow-hidden rounded-[10px] px-2 py-1.5 sm:min-w-[4.8rem] sm:px-3 sm:py-3 md:min-w-[5.6rem]"
           style={{
             background: `radial-gradient(ellipse at 50% 40%, rgba(${n.accent},0.22), transparent 70%), linear-gradient(180deg, ${n.paperTop}, ${n.paperMid} 55%, ${n.paperTop})`,
             boxShadow: `inset 0 4px 10px rgba(0,0,0,0.8), inset 0 0 18px rgba(${n.accent},0.2)`,
@@ -186,7 +185,7 @@ function TimerPlaque({ value, label, t }: { value: string; label: string; t: The
           <span
             key={value}
             style={{ ...t.timerNumStyle, animation: "timer-tick 0.45s cubic-bezier(0.2,0.8,0.2,1)" }}
-            className={`${t.font} timer-anim relative inline-block min-h-[1em] min-w-[2ch] select-none text-center tabular-nums text-2xl leading-none tracking-[0.04em] sm:text-4xl md:text-5xl ${t.timerText}`}
+            className={`${t.font} timer-anim relative inline-block min-h-[1em] min-w-[2ch] select-none text-center tabular-nums text-xl leading-none tracking-[0.04em] sm:text-4xl md:text-5xl ${t.timerText}`}
           >
             {value || "00"}
           </span>
@@ -194,7 +193,7 @@ function TimerPlaque({ value, label, t }: { value: string; label: string; t: The
       </div>
       <span
         style={t.timerLabelStyle}
-        className={`${t.font} mt-2 select-none text-[10px] uppercase tracking-[0.22em] sm:text-xs ${t.timerText}`}
+        className={`${t.font} mt-1.5 sm:mt-2 select-none text-[10px] uppercase tracking-[0.22em] sm:text-xs ${t.timerText}`}
       >
         {label}
       </span>
@@ -256,19 +255,19 @@ function ScrollRoller({
       onClick={onClick}
       title={title}
       aria-label={title}
-      className="group relative z-20 flex h-6 w-52 shrink-0 cursor-pointer items-center justify-center transition-transform active:scale-[0.98] sm:w-64"
+      className="group relative z-20 flex h-5 w-40 shrink-0 cursor-pointer items-center justify-center transition-transform active:scale-[0.98] sm:h-6 sm:w-64"
     >
       {/* cylinder */}
       <span
-        className="absolute inset-x-3 h-3 rounded-full sm:h-3.5"
+        className="absolute inset-x-2.5 h-2.5 rounded-full sm:inset-x-3 sm:h-3.5"
         style={{
           background: rod,
           boxShadow: `0 ${isBottom ? 10 : 6}px 16px rgba(0,0,0,0.65), 0 0 16px rgba(${n.accent},0.35), inset 0 1px 0 rgba(255,255,255,0.35)`,
         }}
       />
       {/* collars */}
-      <span className="absolute left-[30px] h-[18px] w-1.5 rounded-[2px]" style={collarStyle} />
-      <span className="absolute right-[30px] h-[18px] w-1.5 rounded-[2px]" style={collarStyle} />
+      <span className="absolute left-[22px] h-4 w-1.5 rounded-[2px] sm:left-[30px] sm:h-[18px]" style={collarStyle} />
+      <span className="absolute right-[22px] h-4 w-1.5 rounded-[2px] sm:right-[30px] sm:h-[18px]" style={collarStyle} />
       {/* centre gem */}
       <span
         className="absolute h-2 w-2 rotate-45 transition-all duration-300 group-hover:scale-125 group-hover:brightness-150"
@@ -280,11 +279,11 @@ function ScrollRoller({
       />
       {/* finials */}
       <span
-        className="absolute left-0 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full transition-[filter] group-hover:brightness-125"
+        className="absolute left-0 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full transition-[filter] group-hover:brightness-125 sm:h-6 sm:w-6"
         style={finial}
       />
       <span
-        className="absolute right-0 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full transition-[filter] group-hover:brightness-125"
+        className="absolute right-0 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full transition-[filter] group-hover:brightness-125 sm:h-6 sm:w-6"
         style={finial}
       />
     </button>
@@ -294,7 +293,7 @@ function ScrollRoller({
 function OrnateDivider({ id, n }: { id: string; n: NavTheme }) {
   const c = `rgb(${n.trim})`;
   return (
-    <svg aria-hidden="true" viewBox="0 0 160 16" className="h-4 w-32 overflow-visible sm:w-40">
+    <svg aria-hidden="true" viewBox="0 0 160 16" className="h-3 w-24 overflow-visible sm:h-4 sm:w-40">
       <defs>
         <linearGradient id={`${id}-l`} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor={c} stopOpacity="0" />
@@ -338,7 +337,7 @@ function NavRune() {
   return (
     <span
       aria-hidden="true"
-      className="h-1.5 w-1.5 rotate-45 border border-[color:rgba(var(--nav-trim),0.6)] transition-all duration-300 group-hover:scale-125 group-hover:border-[color:rgb(var(--nav-accent))] group-hover:bg-[rgb(var(--nav-accent))] group-hover:shadow-[0_0_10px_rgba(var(--nav-accent),0.95)]"
+      className="h-1 w-1 rotate-45 border border-[color:rgba(var(--nav-trim),0.6)] transition-all duration-300 group-hover:scale-125 group-hover:border-[color:rgb(var(--nav-accent))] group-hover:bg-[rgb(var(--nav-accent))] group-hover:shadow-[0_0_10px_rgba(var(--nav-accent),0.95)] sm:h-1.5 sm:w-1.5"
     />
   );
 }
@@ -639,7 +638,7 @@ export default function HomeScrollReveal() {
             ["--nav-trim" as string]: t.nav.trim,
           } as CSSProperties
         }
-        className={`fixed left-4 sm:left-10 z-40 flex flex-col items-center transition-opacity duration-500 ${
+        className={`fixed left-3 sm:left-10 z-40 flex flex-col items-center transition-opacity duration-500 ${
           showMakimono ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -657,13 +656,13 @@ export default function HomeScrollReveal() {
           <ScrollRoller
             t={t}
             onClick={() => setScrollOpen(true)}
-            title={scrollOpen ? "RECSTACY Scroll" : "Unroll scroll"}
+            title={scrollOpen ? "RECSTASY Scroll" : "Unroll scroll"}
           />
 
           {/* scroll body */}
           <div
-            className={`relative z-10 -my-2 w-44 sm:w-56 overflow-hidden transition-[height,opacity] duration-[1700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isExpanded ? "h-[350px] sm:h-[420px] opacity-100" : "h-0 opacity-0"
+            className={`relative z-10 -my-1.5 sm:-my-2 w-36 sm:w-56 overflow-hidden transition-[height,opacity] duration-[1700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isExpanded ? "h-[245px] sm:h-[420px] opacity-100" : "h-0 opacity-0"
             }`}
             style={{
               background: `radial-gradient(ellipse at 50% 45%, rgba(${t.nav.accent},0.16), transparent 65%), linear-gradient(180deg, ${t.nav.paperTop}, ${t.nav.paperMid} 50%, ${t.nav.paperTop})`,
@@ -685,8 +684,8 @@ export default function HomeScrollReveal() {
               }}
             />
 
-            {/* fixed-size content so the scroll reveals rather than squashes */}
-            <div className="absolute inset-x-0 top-0 h-[350px] sm:h-[420px]">
+            {/* fixed-size content per breakpoint so the scroll reveals rather than squashes */}
+            <div className="absolute inset-x-0 top-0 h-[245px] sm:h-[420px]">
               {/* sheen */}
               <div
                 aria-hidden="true"
@@ -700,12 +699,12 @@ export default function HomeScrollReveal() {
               {/* frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[7px] border"
+                className="pointer-events-none absolute inset-[6px] sm:inset-[7px] border"
                 style={{ borderColor: `rgba(${t.nav.trim},0.35)` }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-[11px] border"
+                className="pointer-events-none absolute inset-[9px] sm:inset-[11px] border"
                 style={{ borderColor: `rgba(${t.nav.trim},0.12)` }}
               />
               <Corner n={t.nav} className="left-[5px] top-[5px]" />
@@ -714,28 +713,28 @@ export default function HomeScrollReveal() {
               <Corner n={t.nav} className="bottom-[5px] left-[5px] -rotate-90" />
 
               {/* edge ticks */}
-              {["left-[16px]", "right-[16px]"].map((pos) => (
+              {["left-[13px] sm:left-[16px]", "right-[13px] sm:right-[16px]"].map((pos) => (
                 <div
                   key={pos}
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-y-9 w-[2px] opacity-40 ${pos}`}
+                  className={`pointer-events-none absolute inset-y-7 sm:inset-y-9 w-[2px] opacity-40 ${pos}`}
                   style={{
                     background: `repeating-linear-gradient(180deg, rgb(${t.nav.trim}) 0 2px, transparent 2px 8px)`,
                   }}
                 />
               ))}
 
-              <div className="relative flex h-full flex-col items-center justify-between px-6 py-6 sm:py-7">
+              <div className="relative flex h-full flex-col items-center justify-between px-4 py-3 sm:px-6 sm:py-7">
                 {/* crest medallion */}
                 <a
                   href="#home"
                   onClick={(e) => handleNavClick(e, "#home")}
                   style={{ transitionDelay: isExpanded ? "200ms" : "0ms" }}
-                  className={`group flex flex-col items-center gap-2.5 transition-all duration-600 ${
+                  className={`group flex flex-col items-center gap-1 sm:gap-2.5 transition-all duration-600 ${
                     isExpanded ? "opacity-100 scale-100" : "opacity-0 scale-75"
                   }`}
                 >
-                  <div className="relative flex h-[4.5rem] w-[4.5rem] items-center justify-center transition-transform group-hover:scale-105 sm:h-20 sm:w-20">
+                  <div className="relative flex h-11 w-11 items-center justify-center transition-transform group-hover:scale-105 sm:h-20 sm:w-20">
                     <span
                       aria-hidden="true"
                       className="nav-anim absolute -inset-2 rounded-full blur-md"
@@ -754,7 +753,7 @@ export default function HomeScrollReveal() {
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute inset-[5px] rounded-full"
+                      className="absolute inset-[4px] sm:inset-[5px] rounded-full"
                       style={{
                         background: `radial-gradient(circle at 50% 35%, rgba(${t.nav.accent},0.45), ${t.nav.paperTop} 70%)`,
                         boxShadow: "inset 0 3px 8px rgba(0,0,0,0.8)",
@@ -762,7 +761,7 @@ export default function HomeScrollReveal() {
                     />
                     <span
                       aria-hidden="true"
-                      className="nav-anim absolute inset-[9px] rounded-full border border-dashed"
+                      className="nav-anim absolute inset-[7px] sm:inset-[9px] rounded-full border border-dashed"
                       style={{
                         borderColor: `rgba(${t.nav.trim},0.55)`,
                         animation: "nav-spin 38s linear infinite",
@@ -782,14 +781,14 @@ export default function HomeScrollReveal() {
                     <img
                       src={LOGO_SRC}
                       alt="Gymkhana logo"
-                      className={`relative z-10 h-9 w-9 object-contain sm:h-10 sm:w-10 ${t.crestImg}`}
+                      className={`relative z-10 h-6 w-6 object-contain sm:h-10 sm:w-10 ${t.crestImg}`}
                     />
                   </div>
                   <OrnateDivider id="nav-div-top" n={t.nav} />
                 </a>
 
                 {/* links */}
-                <ul className="flex w-full flex-1 flex-col items-center justify-evenly pb-1 pt-1">
+                <ul className="flex w-full flex-1 flex-col items-center justify-evenly pb-0.5 pt-0.5 sm:pb-1 sm:pt-1">
                   {NAV_ITEMS.map((item, idx) => (
                     <li
                       key={item.label}
@@ -803,7 +802,7 @@ export default function HomeScrollReveal() {
                       <a
                         href={item.href}
                         onClick={(e) => handleNavClick(e, item.href)}
-                        className="group relative flex w-full cursor-pointer items-center justify-center gap-3 py-1.5"
+                        className="group relative flex w-full cursor-pointer items-center justify-center gap-2 py-0.5 sm:gap-3 sm:py-1.5"
                       >
                         <span
                           aria-hidden="true"
@@ -815,7 +814,7 @@ export default function HomeScrollReveal() {
                         <NavRune />
                         <span
                           style={t.navStyle}
-                          className={`${t.font} relative text-base tracking-[0.14em] transition-all duration-300 group-hover:tracking-[0.18em] sm:text-xl ${t.navText}`}
+                          className={`${t.font} relative text-xs tracking-[0.12em] transition-all duration-300 group-hover:tracking-[0.16em] sm:text-xl sm:tracking-[0.14em] sm:group-hover:tracking-[0.18em] ${t.navText}`}
                         >
                           {item.label}
                         </span>
@@ -824,7 +823,7 @@ export default function HomeScrollReveal() {
                       {idx < NAV_ITEMS.length - 1 && (
                         <span
                           aria-hidden="true"
-                          className="mt-1 block h-px w-4/5"
+                          className="mt-0.5 block h-px w-4/5 sm:mt-1"
                           style={{
                             background: `linear-gradient(90deg, transparent, rgba(${t.nav.trim},0.4), transparent)`,
                           }}
@@ -856,7 +855,7 @@ export default function HomeScrollReveal() {
 
           {/* Timer */}
           <div
-            className={`pointer-events-none fixed bottom-8 left-6 sm:bottom-12 sm:left-10 z-30 transition-all duration-500 ease-out ${
+            className={`pointer-events-none fixed bottom-4 left-3 sm:bottom-12 sm:left-10 z-30 transition-all duration-500 ease-out ${
               showTimer ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-95"
             }`}
           >
@@ -870,7 +869,7 @@ export default function HomeScrollReveal() {
               )}
 
               {/* caption */}
-              <div className="relative mb-2.5 flex w-full items-center gap-2.5">
+              <div className="relative mb-1.5 flex w-full items-center gap-2 sm:mb-2.5 sm:gap-2.5">
                 <span
                   aria-hidden="true"
                   className="h-px flex-1"
@@ -878,7 +877,7 @@ export default function HomeScrollReveal() {
                 />
                 <span
                   style={t.timerLabelStyle}
-                  className={`${t.font} select-none text-[10px] tracking-[0.32em] sm:text-xs ${t.timerText}`}
+                  className={`${t.font} select-none text-[10px] tracking-[0.28em] sm:text-xs sm:tracking-[0.32em] ${t.timerText}`}
                 >
                   COUNTDOWN
                 </span>
@@ -893,7 +892,7 @@ export default function HomeScrollReveal() {
                 {timerCells.map((cell, i) => (
                   <div key={cell.label} className="flex items-start gap-1.5 sm:gap-3">
                     {i > 0 && (
-                      <div className="timer-anim flex h-full items-center pt-3 sm:pt-5" style={{ animation: "timer-blink 1s steps(1) infinite" }}>
+                      <div className="timer-anim flex h-full items-center pt-2.5 sm:pt-5" style={{ animation: "timer-blink 1s steps(1) infinite" }}>
                         <ColonPair t={t} />
                       </div>
                     )}
@@ -907,7 +906,7 @@ export default function HomeScrollReveal() {
           {/* Title */}
           <div
             ref={titleContainerRef}
-            className={`pointer-events-none fixed inset-x-0 top-10 sm:top-14 z-30 flex justify-center px-4 transition-opacity duration-500 ${
+            className={`pointer-events-none fixed inset-x-0 top-8 sm:top-14 z-30 flex justify-center px-4 transition-opacity duration-500 ${
               revealed ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -931,7 +930,7 @@ export default function HomeScrollReveal() {
 
               <h1
                 aria-label={TITLE}
-                className={`${t.font} relative select-none text-center font-black text-6xl sm:text-8xl md:text-[7.5rem] leading-none tracking-[0.14em] ${t.titleColor}`}
+                className={`${t.font} relative select-none text-center font-black text-5xl sm:text-8xl md:text-[7.5rem] leading-none tracking-[0.14em] ${t.titleColor}`}
               >
                 {TITLE.split("").map((char, idx) => {
                   const isShown = idx < visibleCount;
