@@ -1,5 +1,5 @@
 import HomeScrollReveal from "@/components/HomeScrollReveal";
 
-export default function Home() {
+export default function Page() {
   return <HomeScrollReveal />;
 }
